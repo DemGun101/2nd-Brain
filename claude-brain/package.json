@@ -18,7 +18,13 @@
     "clean": "rm -rf dist build claude-brain claude-brain.exe",
     "setup": "bun run src/scripts/setup.ts"
   },
-  "keywords": ["mcp", "claude", "obsidian", "ai", "development-assistant"],
+  "keywords": [
+    "mcp",
+    "claude",
+    "obsidian",
+    "ai",
+    "development-assistant"
+  ],
   "author": "",
   "license": "MIT",
   "private": true,
@@ -32,6 +38,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.2",
     "dotenv": "^17.2.3",
+    "gray-matter": "^4.0.3",
     "hono": "^4.11.3",
     "pino": "^10.1.1",
     "pino-pretty": "^13.1.3",
