@@ -3,6 +3,7 @@
 import { loadConfig } from '@/config'
 import { createLogger, createComponentLogger } from '@/utils'
 import { ClaudeBrainMCPServer } from '@/server'
+import { initializeServices, shutdownServices } from '@/server/services'
 
 const BANNER = `
 ╔═══════════════════════════════════════════════════════╗
@@ -39,6 +40,11 @@ async function main() {
     cacheSize: config.cacheSize
   }, 'Configuration loaded')
 
+  // Initialize services (memory, vault, etc.)
+  mainLogger.info('Initializing services...')
+  await initializeServices(config, logger)
+  mainLogger.info('Services initialized successfully')
+
   // Create MCP server with event handlers
   const mcpServer = new ClaudeBrainMCPServer(config, logger, {
     events: {
@@ -61,6 +67,7 @@ async function main() {
   const shutdown = async (signal: string) => {
     mainLogger.info({ signal }, 'Shutting down gracefully...')
     await mcpServer.stop()
+    await shutdownServices()
     process.exit(0)
   }
 

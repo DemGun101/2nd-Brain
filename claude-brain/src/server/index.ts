@@ -24,3 +24,14 @@ export {
 
 // Re-export handlers
 export { handleListTools, handleCallTool } from './handlers'
+
+// Re-export services
+export {
+  initializeServices,
+  shutdownServices,
+  getServices,
+  getMemoryService,
+  getVaultService,
+  isServicesInitialized,
+  type Services
+} from './services'
